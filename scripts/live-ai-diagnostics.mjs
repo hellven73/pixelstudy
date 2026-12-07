@@ -1,0 +1,4 @@
+import fs from 'node:fs';
+let input='';for await(const c of process.stdin)input+=c;const access=JSON.parse(input);input='';const headers={'Content-Type':'application/json','OAI-Sites-Authorization':'Bearer '+access.token,'x-pixelstudy-admin':access.admin};
+if(access.action==='status'){const r=await fetch(access.url+'/api/ai/status',{headers}),d=await r.json();console.log(JSON.stringify(d));}
+else if(access.action==='probe'){const start=Date.now();const r=await fetch(access.url+'/api/ai',{method:'POST',headers,body:JSON.stringify({messages:[{role:'user',content:'Return a JSON object with the single property answer, value four.'}],schema:{type:'object',additionalProperties:false,properties:{answer:{type:'string'}},required:['answer']},model:access.model||'gemini-3.5-flash-lite',maxTokens:500,mode:'fast',task:'light'})});const d=await r.json();console.log(JSON.stringify({status:r.status,elapsed:Date.now()-start,...d}));}

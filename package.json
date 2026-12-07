@@ -1,0 +1,10 @@
+{
+  "name": "pixelstudy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "dev": "node scripts/dev.mjs",
+    "db:generate": "node scripts/db-generate.mjs"
+  }
+}

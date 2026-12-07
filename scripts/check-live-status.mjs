@@ -1,0 +1,1 @@
+let raw='';for await(const part of process.stdin)raw+=part;const access=JSON.parse(raw);const r=await fetch(access.url+'/api/ai/status',{headers:{'OAI-Sites-Authorization':'Bearer '+access.token}});console.log(JSON.stringify(await r.json()));
