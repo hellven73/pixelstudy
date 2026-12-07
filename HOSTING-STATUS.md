@@ -1,5 +1,7 @@
 # Standalone hosting status
 
-The OS points only to `https://hellven73.github.io/pixelstudy/`. The Pages gateway no longer links or redirects to the former host.
+The full GitHub Pages frontend and Cloudflare API implementation are now present. The previous gateway is no longer used by the Pages workflow.
 
-The full frontend, question engines, account/progress code and server implementation remain in this repository. A secure standalone backend is still required for the shared-password gate and Gemini/Groq API requests. GitHub Pages cannot host that server. No client-side password or API secret has been substituted. Until that backend is configured, the gateway states that setup is incomplete and does not send visitors elsewhere.
+Local tests, frontend packaging, API bundling and D1 migration checks are available through the package scripts. Backend publication and live AI verification remain blocked until Cloudflare account access and runtime secrets are supplied. `web/config.json` must then contain the resulting public Worker origin.
+
+No service-role key, provider secret or access password is shipped in the public frontend. No retired hosting URL is used.

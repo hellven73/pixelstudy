@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pixelstudy-api",
+  "main": "worker/cloudflare.js",
+  "compatibility_date": "2026-12-07",
+  "workers_dev": true,
+  "send_metrics": false,
+  "vars": {
+    "PRIVATE_ADULT_WORKSPACE": "true",
+    "AI_DAILY_TOKEN_BUDGET": "1000000"
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "pixelstudy",
+    "migrations_dir": "migrations"
+  }]
+}

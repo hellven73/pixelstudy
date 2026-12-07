@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+test('iframe forwards only same-origin API requests and scopes saved progress to the PixelID',async()=>{const calls=[],native=[];const window={fetch:async(...args)=>native.push(args),parent:{pixelStudyAuth:{storageKey:'pixelstudy-v1:user-one',request:async(...args)=>calls.push(args)}}};const context={window,location:{href:'https://hellven73.github.io/pixelstudy/app.html',origin:'https://hellven73.github.io',replace(){}},URL};vm.runInNewContext(fs.readFileSync('web/api-transport.js','utf8'),context);await window.fetch('/api/ai',{method:'POST',body:'{}'});await window.fetch('https://openlibrary.org/search.json');assert.equal(calls[0][0],'/api/ai');assert.equal(native[0][0],'https://openlibrary.org/search.json');assert.equal(window.pixelStudyStorageKey,'pixelstudy-v1:user-one')});
+test('direct iframe visits return to the protected entry without an authenticated parent',()=>{let redirect;const window={fetch(){}};window.parent=window;vm.runInNewContext(fs.readFileSync('web/api-transport.js','utf8'),{window,URL,location:{replace(value){redirect=value}}});assert.equal(redirect,'./')});

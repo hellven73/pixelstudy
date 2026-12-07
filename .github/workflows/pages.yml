@@ -1,4 +1,4 @@
-name: Deploy PixelStudy gateway
+name: Deploy PixelStudy
 on:
   push:
     branches: [main]
@@ -19,8 +19,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: npm ci --ignore-scripts
       - run: npm test
-      - run: mkdir -p pages-dist && cp gateway/index.html pages-dist/index.html
+      - run: npm run build:pages
+        env:
+          PIXELSTUDY_API_URL: ${{ vars.PIXELSTUDY_API_URL }}
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3

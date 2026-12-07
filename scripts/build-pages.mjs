@@ -1,0 +1,8 @@
+import {build} from 'esbuild';
+import {readFile,writeFile,mkdir,rm,copyFile,readdir} from 'node:fs/promises';
+const out='pages-dist';await rm(out,{recursive:true,force:true});await mkdir(out);
+for(const file of await readdir('dist')){if(!/\.(js|html|css|svg|webmanifest)$/.test(file)||file==='index.html'||file==='access-session.js')continue;let text=await readFile('dist/'+file,'utf8');if(file==='app.js')text=text.replace("const KEY='pixelstudy-v1';","const KEY=window.pixelStudyStorageKey||'pixelstudy-v1';").replace("register('/sw.js')","register('./sw.js')");if(file==='manifest.webmanifest'){const data=JSON.parse(text);data.start_url='./';data.scope='./';data.id='./';data.icons=data.icons.map(icon=>({...icon,src:'./'+icon.src.replace(/^\//,'')}));text=JSON.stringify(data)}await writeFile(out+'/'+file,text)}
+let app=await readFile('dist/index.html','utf8');app=app.replace(/<script[^>]*src="\/?access-session\.js"[^>]*><\/script>/g,'').replace(/(src|href)="\/(?!\/)([^"]+)"/g,'$1="./$2"').replace('<head>','<head><script src="./api-transport.js"></script>');await writeFile(out+'/app.html',app);
+for(const file of ['index.html','portal.css','api-transport.js'])await copyFile('web/'+file,out+'/'+file);
+const config=JSON.parse(await readFile('web/config.json','utf8'));if(process.env.PIXELSTUDY_API_URL)config.apiURL=process.env.PIXELSTUDY_API_URL;await writeFile(out+'/config.json',JSON.stringify(config));
+await build({entryPoints:['web/portal.js'],bundle:true,format:'esm',target:'es2022',minify:true,outfile:out+'/portal.js'});await writeFile(out+'/.nojekyll','');console.log('Full PixelStudy interface prepared for GitHub Pages.');
