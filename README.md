@@ -1,9 +1,9 @@
 # PixelStudy
 
-Existing educational app source, Gemini/Groq backend and server access gate. The GitHub Pages deployment is a public gateway only. Protected functionality is served by the existing Sites Worker, preserving its D1 database, user authentication and environment secrets.
+The OS launches https://hellven73.github.io/pixelstudy/. The GitHub Pages gateway contains no link or redirect to retired hosting.
 
-Backend: https://pixelstudy-william.heapedankle2.chatgpt.site/
+The existing educational frontend, Gemini/Groq question engines, account/progress code and server access gate remain in this repository. A standalone secure backend is still required before the GitHub edition can unlock. The gateway reports this explicitly. See HOSTING-STATUS.md.
 
-`PIXELSTUDY_ACCESS_PASSWORD` is required server-side. Existing `GEMINI_API_KEY`, `GROQ_API_KEY`, admin secrets and `DB` binding are retained. Sessions use opaque 256-bit cookies with HttpOnly, Secure and SameSite=Lax, server-side hashed session records and seven-day expiry. Login permits five attempts per IP per 15-minute bucket. All assets and API routes require the session. Lock revokes the session.
+Required server configuration for that backend: `PIXELSTUDY_ACCESS_PASSWORD`, `GEMINI_API_KEY`, `GROQ_API_KEY` and persistent session/rate-limit storage. Never place these values in public frontend code. GitHub Pages cannot run the protected backend, and no browser-only password check has been substituted.
 
-Run `npm test`. Build the Worker using `node scripts/build-worker.mjs`; publication requires the original Sites project bindings. Do not publish `dist/` directly to static hosting as the protected application.
+Run `npm test` to verify the preserved learning and server logic. Do not publish `dist/` directly as a protected static application.
