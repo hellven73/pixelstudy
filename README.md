@@ -20,26 +20,14 @@ The full public app runs at https://hellven73.github.io/pixelstudy/ and opens in
 
 `npm run check:backend`
 
-The new API and transport tests cover missing/forged identity, account isolation, session hashing/expiry/revocation, password rotation, rate limiting, trusted-header handling and origin checks. Local Wrangler migrations also exercise the real D1 schema.
+The public transport tests cover standalone and embedded entry, fixed backend routing, scoped CORS, forbidden origins/headers and preservation of admin restrictions. Historical password/session tests remain regression tests for the unused legacy access module; that module is not in the production entry path.
 
 ## Deployment
 
-Connect **the existing** `hellven73/pixelstudy` repository to a Worker in Cloudflare Workers Builds. Do not create or clone a duplicate GitHub repository. Keep Workers and D1 on the free tier; do not enable paid billing.
+The existing Pages workflow builds `pages-dist` and publishes the full application. `web/config.json` already points to the existing secure backend. `PIXELSTUDY_API_URL` can override that origin during a Pages build. It is an HTTPS origin, not a secret. Provider keys and administration credentials remain server-side.
 
-The Worker configuration supports automatic provisioning of the `DB` D1 binding. The deploy command is `npm run deploy` and applies D1 migrations after provisioning. The Worker fails closed while secrets or database setup are missing.
+No additional backend setup or paid service is needed for this release. The deployed Site backend permits requests from `https://hellven73.github.io`, rejects other cross-origin callers and protects administration independently of public access. Limits and provider availability still apply.
 
-Configure these **runtime secrets** in Cloudflare, never in public frontend files:
+For an optional future standalone Cloudflare deployment, use `wrangler.jsonc` and its `worker/cloudflare.js` entry. Configure a free D1 database and provider secrets there. Public requests need no shared password or PixelID token. Identity headers are discarded in this standalone entry; use `AI_ADMIN_TOKEN` only from a trusted server-side tool for administration. Do not expose it in frontend files. The old PixelID/password portal source remains unshipped historical code.
 
-- `PIXELSTUDY_ACCESS_PASSWORD`
-- `GEMINI_API_KEY`
-- `GROQ_API_KEY`
-
-Optional: `AI_ADMIN_EMAIL` enables the existing AI management panel for that verified PixelID email. The existing per-minute, concurrency and daily AI limits remain active. Free-tier provider/Worker quotas can still cause temporary unavailability.
-
-After deployment, put the public Worker origin (HTTPS, no path) in `web/config.json` as `apiURL`, or set the GitHub Actions variable `PIXELSTUDY_API_URL`. The Pages workflow builds and deploys the full frontend automatically. The only public app address remains GitHub Pages.
-
-An alternative manual backend workflow is included, but requires account-scoped Cloudflare credentials in GitHub Actions secrets. No credentials are included in this repository.
-
-## Current configuration status
-
-The code and local checks are complete. A Cloudflare account sign-in, runtime provider keys and the resulting public Worker URL are still required to activate the backend. Until the URL is configured, the lock screen reports that setup is incomplete and does not unlock or forward users elsewhere. Existing secret values from the previous host cannot be read back or copied by this migration.
+See [HOSTING-STATUS.md](HOSTING-STATUS.md) for current configuration and verification limits.
