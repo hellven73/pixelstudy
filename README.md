@@ -1,14 +1,14 @@
 # PixelStudy
 
-The full educational interface runs at https://hellven73.github.io/pixelstudy/. A standalone Cloudflare Worker handles protected API requests; no app link or redirect uses the retired hosting provider.
+The full public app runs at https://hellven73.github.io/pixelstudy/ and opens inside PixelOS. No PixelID sign-in or shared access password is required. The existing server backend handles AI requests and keeps provider keys private.
 
 ## Implemented
 
-- Existing OC/Selective preparation, reading, books, practice, generated papers, Gemini/Groq routing and progress UI are preserved.
-- PixelID sign-in uses the existing shared identity project. Confirmed email and a valid PixelID token are required on every protected backend request.
-- An additional shared access password creates a seven-day opaque session. Tokens are hashed in D1, bound to the verified user and invalidated on password rotation or lock. Password attempts are rate limited persistently.
-- GitHub Pages and the Worker communicate using scoped bearer headers, avoiding cross-site cookie restrictions. The browser stores only session tokens, never the shared password or provider API keys.
-- Progress in the new GitHub edition is namespaced by PixelID. Existing unscoped/browser-origin data is not overwritten; use the preserved app export/import tools to migrate older progress.
+- Existing practice, reading library, book questions, tutor, themes, motion preferences and progress tools are retained.
+- GitHub Pages serves the actual application directly. Older `app.html` links also open it.
+- Browser-local progress uses the existing `pixelstudy-v1` key. Earlier account-scoped data is retained; use export/import to move progress from another origin or account namespace.
+- AI transport uses `web/config.json` and CORS scoped to the GitHub Pages origin. Administration remains restricted. The static frontend contains no provider or administration secrets.
+- The existing provider quota and question-quality limitations still apply; this hosting/integration update does not certify fresh AI generation.
 
 ## Checks
 

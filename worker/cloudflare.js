@@ -1,3 +1,3 @@
 import {createWorker} from './index.js';
-import {createStudyAPI} from './study-api.js';
-export default createStudyAPI(createWorker());
+import {publicStudy} from './public-access.js';
+export default publicStudy(createWorker(),{trustedIdentity:false});

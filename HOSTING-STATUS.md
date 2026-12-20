@@ -1,7 +1,7 @@
-# Standalone hosting status
+# Public GitHub release — 20 December 2026
 
-The full GitHub Pages frontend and Cloudflare API implementation are now present. The previous gateway is no longer used by the Pages workflow.
+GitHub Pages now serves the complete PixelStudy interface at https://hellven73.github.io/pixelstudy/, without a PixelID or shared-password entry gate. `app.html` remains an alias for older bookmarks. Existing browser data is retained; Site-origin progress can be exported/imported using Settings.
 
-Local tests, frontend packaging, API bundling and D1 migration checks are available through the package scripts. Backend publication and live AI verification remain blocked until Cloudflare account access and runtime secrets are supplied. `web/config.json` must then contain the resulting public Worker origin.
+AI requests use the existing secure Site backend through `web/config.json`, with CORS limited to the GitHub Pages origin. Provider keys remain on the backend. No new paid infrastructure is required. Original practice, the library and history load without an AI account. Provider quota and prior generation-quality limitations still apply; this release does not claim those are fixed.
 
-No service-role key, provider secret or access password is shipped in the public frontend. No retired hosting URL is used.
+PixelOS launches this GitHub URL in its Study window, with standalone opening available. Administration remains restricted on the backend. The optional standalone Cloudflare entry point also uses public CORS but discards untrusted identity headers; administration there requires the server-only management secret.
